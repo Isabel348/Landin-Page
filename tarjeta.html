@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isabel Torres Perez - Tarjeta Digital</title>
+    <!-- Tipografía Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Paleta de colores Celeste/Cyan y Azul Oscuro */
+            --cyan: #8ce4ff;
+            --blue-light: #48cae4;
+            --bg-color: #050a15; /* Fondo azul espacial muy oscuro */
+            --card-bg: rgba(10, 15, 30, 0.5); /* Cristal oscuro */
+            --text-main: #ffffff;
+            --text-muted: #90e0ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden; /* Para que las esferas de fondo no generen scroll */
+            perspective: 1000px;
+        }
+
+        /* Esferas Flotantes de Fondo (Efecto Galaxia/Nebulosa) */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            animation: moveOrb 20s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(140, 228, 255, 0.35); /* Celeste brillante */
+            top: -100px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        .orb-2 {
+            width: 450px;
+            height: 450px;
+            background: rgba(72, 202, 228, 0.25); /* Celeste más oscuro */
+            bottom: -150px;
+            right: -100px;
+            animation-duration: 30s;
+        }
+
+        @keyframes moveOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(120px, 150px) scale(1.2); }
+            100% { transform: translate(-80px, 80px) scale(0.9); }
+        }
+
+        /* Contenedor Interactivo 3D */
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(140, 228, 255, 0.2);
+            border-radius: 30px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(140, 228, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efecto de Linterna que sigue al ratón */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(140, 228, 255, 0.15), transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 1;
+            /* Empuja el contenido hacia adelante en 3D */
+            transform: translateZ(60px);
+        }
+
+        /* Imagen de Perfil con Anillo Resplandeciente */
+        .profile-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 35px;
+            transform-style: preserve-3d;
+        }
+
+        .profile-ring {
+            position: absolute;
+            top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--cyan), transparent, var(--blue-light), transparent);
+            z-index: 0;
+            animation: spinRing 6s linear infinite;
+        }
+
+        .profile-ring::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            background: var(--bg-color);
+            border-radius: 50%;
+        }
+
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 1;
+            border: 4px solid transparent;
+        }
+
+        /* Tipografía Avanzada */
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            /* Texto con gradiente */
+            background: linear-gradient(to right, #ffffff, var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(140, 228, 255, 0.4);
+        }
+
+        h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .bio {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: #caf0f8;
+            opacity: 0.85;
+        }
+
+        /* Botones Futuristas */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .btn-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(140, 228, 255, 0.03);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: 18px;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(140, 228, 255, 0.15);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        /* Brillo interno del botón */
+        .btn-link::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(140, 228, 255, 0.2), transparent);
+            transition: width 0.4s ease;
+            z-index: 0;
+        }
+
+        .btn-link:hover {
+            border-color: var(--cyan);
+            background: rgba(140, 228, 255, 0.1);
+            /* El botón salta hacia el usuario */
+            transform: scale(1.05) translateZ(20px);
+            box-shadow: 0 10px 25px rgba(140, 228, 255, 0.25);
+            color: var(--cyan);
+        }
+
+        .btn-link:hover::before {
+            width: 100%;
+            animation: slideLight 1.5s infinite;
+        }
+
+        @keyframes slideLight {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        .btn-link i, .btn-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-link i {
+            font-size: 18px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        
+        .btn-link:hover i {
+            color: var(--cyan);
+        }
+
+        /* Estilo especial para WhatsApp */
+        .btn-whatsapp:hover {
+            border-color: #25D366;
+            background: rgba(37, 211, 102, 0.1);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+            color: #25D366;
+        }
+        .btn-whatsapp:hover i {
+            color: #25D366;
+        }
+        .btn-whatsapp:hover::before {
+            background: linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.2), transparent);
+        }
+
+        /* Redes Sociales */
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--cyan);
+            color: var(--bg-color);
+            transform: translateY(-8px) scale(1.15) translateZ(30px);
+            box-shadow: 0 15px 30px -5px rgba(140, 228, 255, 0.6);
+            border-color: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nebulosa animada de fondo -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Contenedor que maneja el efecto 3D -->
+    <div class="card-wrapper" id="cardWrapper">
+        <div class="card" id="card">
+            <div class="content-layer">
+                
+                <div class="profile-container">
+                    <div class="profile-ring"></div>
+                    <!-- Imagen inicial IT con fondo transparente para combinar con el cyan -->
+                    <img src="https://ui-avatars.com/api/?name=Isabel+Torres+Perez&background=8ce4ff&color=050a15&size=200&bold=true" alt="Isabel Torres Perez" class="profile-img">
+                </div>
+
+                <h1>Isabel Torres Perez</h1>
+                <h2>Ing. de Sistemas</h2>
+
+                <p class="bio">
+                    Diseñando el futuro a través de código y arquitectura de software. Especialista en crear soluciones tecnológicas innovadoras y eficientes.
+                </p>
+
+                <div class="links-container">
+                    <a href="tel:986715252" class="btn-link">
+                        <i class="fas fa-phone-alt"></i> <span>Llamar Ahora</span>
+                    </a>
+                    <a href="https://wa.me/51986715252" class="btn-link btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> <span>Enviar WhatsApp</span>
+                    </a>
+                    <a href="mailto:isabeltorresperez781@gmail.com" class="btn-link">
+                        <i class="fas fa-envelope"></i> <span>Enviar Correo</span>
+                    </a>
+                    <a href="landing.html" class="btn-link">
+                        <i class="fas fa-code"></i> <span>Mi Portafolio Web</span>
+                    </a>
+                </div>
+
+                <div class="social-container">
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efecto 3D Tilt e Iluminación Interactiva
+        const cardWrapper = document.getElementById('cardWrapper');
+        const card = document.getElementById('card');
+
+        cardWrapper.addEventListener('mousemove', (e) => {
+            const rect = cardWrapper.getBoundingClientRect();
+            // Calcula la posición relativa del ratón
+            const x = e.clientX - rect.left; 
+            const y = e.clientY - rect.top;  
+            
+            // Calcula la rotación (mientras más lejos del centro, más rota)
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = ((y - centerY) / centerY) * -12; // Máximo de grados de inclinación
+            const rotateY = ((x - centerX) / centerX) * 12;
+            
+            // Aplica la rotación 3D
+            cardWrapper.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            
+            // Aplica el efecto de "linterna/foco" iluminando el lugar donde está el cursor
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        cardWrapper.addEventListener('mouseleave', () => {
+            // Resetea la rotación y el zoom cuando el mouse sale
+            cardWrapper.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            // Oculta el foco
+            card.style.setProperty('--mouse-x', `-1000px`);
+            card.style.setProperty('--mouse-y', `-1000px`);
+        });
+    </script>
+</body>
+</html>
